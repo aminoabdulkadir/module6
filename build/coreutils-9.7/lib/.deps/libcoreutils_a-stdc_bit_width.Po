@@ -1,0 +1,4 @@
+lib/libcoreutils_a-stdc_bit_width.o: lib/stdc_bit_width.c lib/config.h \
+  lib/stdbit.h
+lib/config.h:
+lib/stdbit.h:

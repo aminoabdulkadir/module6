@@ -1,0 +1,7 @@
+lib/libcoreutils_a-float.o: lib/float.c lib/config.h lib/float.h \
+  /Library/Developer/CommandLineTools/usr/lib/clang/17/include/float.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/float.h
+lib/config.h:
+lib/float.h:
+/Library/Developer/CommandLineTools/usr/lib/clang/17/include/float.h:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/float.h:

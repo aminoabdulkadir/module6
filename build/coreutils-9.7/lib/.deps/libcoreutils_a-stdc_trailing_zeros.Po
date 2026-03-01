@@ -1,0 +1,4 @@
+lib/libcoreutils_a-stdc_trailing_zeros.o: lib/stdc_trailing_zeros.c \
+  lib/config.h lib/stdbit.h
+lib/config.h:
+lib/stdbit.h:

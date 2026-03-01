@@ -1,0 +1,3 @@
+lib/libcoreutils_a-stdbit.o: lib/stdbit.c lib/config.h lib/stdbit.h
+lib/config.h:
+lib/stdbit.h:
