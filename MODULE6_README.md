@@ -1,53 +1,34 @@
-Module 6 – Modifying ls and whoami Commands
+README.md
+
+Module 6: Modifying ls and whoami
 
 1. Problem Statement
-In this module, the goal was to modify the source code of two coreutils commands:
+--------------------
+In this module, we modified the source code for the `ls` and `whoami` commands. 
 
-1. ls – change the default output so that it always displays in long format (as if ls -l was used).
-2. whoami – change the output so it prints a custom string “You are:” followed by the current user’s username.
-
-These modifications demonstrate understanding of C system programming and command-line option parsing in GNU coreutils.
+- `ls`: The default output now shows the long format (like `ls -l`).  
+- `whoami`: The command now prints "You are: " followed by the user name.
 
 2. Solution
-ls.c Modification
-- Located the enum format and the format_opt variable in ls.c.
-- Set the default format_opt = long_format; so that even when no options are passed, ls prints in long format.
-- Rebuilt the binary using bash build_on_mac.sh.
-- Tested with:
-  build/coreutils-9.7/src/ls
-- Output now includes permissions, owner, group, size, modification date, and filename by default.
-
-whoami.c Modification
-- Located the main() function.
-- Added the line:
-  printf("You are: %s\n", getlogin());
-  after all initialization functions, so it prints the username with a custom message.
-- Rebuilt the binary.
-- Tested with:
-  build/coreutils-9.7/src/whoami
-- Output now shows:
-  You are: <username>
+-----------
+- Edited `ls.c` to set `format = long_format` by default.  
+- Edited `whoami.c` to include `printf("You are: %s\n", getlogin());`.  
+- Compiled the code using the provided build scripts (`build_on_mac.sh` for Mac).  
+- Verified that the modified commands display the new behavior.
 
 3. Pros and Cons
-Pros
-- ls now immediately displays detailed information without additional flags.
-- whoami provides a clear, customized message for the user.
-- Both modifications are minimal and maintain all original functionality.
+----------------
+Pros:
+- `ls` shows detailed file information by default.
+- `whoami` clearly identifies the logged-in user.
+- Easy to verify and reproduce with the provided scripts.
 
-Cons / Limitations
-- The whoami command may still print a second line in some environments due to GNU coreutils standard option parsing.
-- Any future updates to the coreutils source may overwrite these changes.
+Cons:
+- Hard-coded defaults may override user preferences for `ls`.  
+- Modifications are local and require compilation to see changes.
 
-4. Instructions to Compile and Run
-1. Clone this repository to your local machine.
-2. If on Mac:
-   bash build_on_mac.sh
-3. If on Windows:
-   bash build_on_wsl.sh
-4. Run the modified commands to validate:
-   build/coreutils-9.7/src/ls
-   build/coreutils-9.7/src/whoami
-5. Take screenshots of the output for submission.
-
-5. Screenshots
-Uploaded into module6 folder)
+4. Screenshots
+--------------
+Included:
+- `ls long format output screenshot.png`
+- `whoami custom output screenshot.png`
